@@ -30,4 +30,13 @@ CREATE TABLE Suministro (
         FOREIGN KEY (tipo_id) REFERENCES Tipo(id)
 );
 
--- Inserts
+ALTER TABLE Tipo
+ADD COLUMN unidades VARCHAR(5);
+UPDATE Tipo SET unidades = 'KG' WHERE nombre = 'Carne';
+UPDATE Tipo SET unidades = 'KG' WHERE nombre = 'Verdura';
+UPDATE Tipo SET unidades = 'L'  WHERE nombre = 'Bebida';
+UPDATE Tipo SET unidades = 'U'  WHERE nombre = 'Salsa';
+UPDATE Tipo SET unidades = 'U'  WHERE nombre = 'Lácteo';
+UPDATE Tipo SET unidades = 'U'  WHERE nombre = 'Otros';
+
+SELECT * FROM Suministro;
